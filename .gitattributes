@@ -1,0 +1,11 @@
+# LF everywhere: Windows (local) and Linux (CI) must see identical files,
+# otherwise diffs fill with CRLF/LF noise and Prettier/visual baselines break.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files: never touch line endings
+*.png binary
+*.jpg binary

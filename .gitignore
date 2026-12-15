@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Secrets and local config - never commit
+.env
+.env.*
+!.env.example
+
+# Playwright auth state (session cookies per role)
+.auth/
+
+# Test artifacts: reports, traces, videos, screenshots
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Allure (if added in M6)
+allure-results/
+allure-report/
+
+# Logs
+*.log
+
+# OS / editors
+Thumbs.db
+.DS_Store
+.idea/
