@@ -1,0 +1,29 @@
+{
+  "name": "espocrm-playwright-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "description": "E2E and API test automation framework for EspoCRM - Playwright + TypeScript, Docker, GitHub Actions",
+  "keywords": [
+    "playwright",
+    "typescript",
+    "e2e",
+    "test-automation",
+    "espocrm",
+    "qa"
+  ],
+  "author": "Davlat1991 (https://github.com/Davlat1991)",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Davlat1991/espocrm-playwright-e2e.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Davlat1991/espocrm-playwright-e2e/issues"
+  },
+  "homepage": "https://github.com/Davlat1991/espocrm-playwright-e2e#readme"
+}
