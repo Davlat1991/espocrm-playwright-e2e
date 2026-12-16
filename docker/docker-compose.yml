@@ -1,0 +1,58 @@
+# EspoCRM + MariaDB for local test runs and CI.
+# Values come from the root .env (template: .env.example), passed via --env-file.
+# Not included on purpose: espocrm-daemon (cron jobs) and websocket - tests don't need them.
+
+name: espocrm-e2e
+
+services:
+  espocrm-db:
+    image: mariadb:12.3.3
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD is not set in .env}
+      MARIADB_DATABASE: espocrm
+      MARIADB_USER: espocrm
+      MARIADB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is not set in .env}
+    volumes:
+      - espocrm-db:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      start_period: 30s
+      start_interval: 5s
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  espocrm:
+    image: espocrm:10.1.6-apache
+    depends_on:
+      espocrm-db:
+        condition: service_healthy
+    environment:
+      ESPOCRM_DATABASE_PLATFORM: Mysql
+      ESPOCRM_DATABASE_HOST: espocrm-db
+      ESPOCRM_DATABASE_USER: espocrm
+      ESPOCRM_DATABASE_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is not set in .env}
+      ESPOCRM_ADMIN_USERNAME: ${ADMIN_USER:?ADMIN_USER is not set in .env}
+      ESPOCRM_ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD is not set in .env}
+      ESPOCRM_SITE_URL: ${BASE_URL:?BASE_URL is not set in .env}
+    volumes:
+      - espocrm-data:/var/www/html/data
+      - espocrm-custom:/var/www/html/custom
+      - espocrm-custom-client:/var/www/html/client/custom
+    ports:
+      # 127.0.0.1: the CRM is reachable only from this computer, not from the local network
+      - '127.0.0.1:${APP_PORT:-8080}:80'
+    healthcheck:
+      # First start runs the EspoCRM installer, so give it time before failures count
+      test: ['CMD', 'bin/command', 'app-check']
+      start_period: 120s
+      start_interval: 5s
+      interval: 30s
+      timeout: 20s
+      retries: 3
+
+volumes:
+  espocrm-db:
+  espocrm-data:
+  espocrm-custom:
+  espocrm-custom-client:

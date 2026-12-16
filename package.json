@@ -22,7 +22,11 @@
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",
     "format": "prettier . --write",
-    "format:check": "prettier . --check"
+    "format:check": "prettier . --check",
+    "env:up": "docker compose --env-file .env -f docker/docker-compose.yml up -d --wait --wait-timeout 300",
+    "env:down": "docker compose --env-file .env -f docker/docker-compose.yml down",
+    "env:reset": "docker compose --env-file .env -f docker/docker-compose.yml down -v && npm run env:up",
+    "env:logs": "docker compose --env-file .env -f docker/docker-compose.yml logs -f espocrm"
   },
   "repository": {
     "type": "git",
