@@ -26,7 +26,9 @@
     "env:up": "docker compose --env-file .env -f docker/docker-compose.yml up -d --wait --wait-timeout 300",
     "env:down": "docker compose --env-file .env -f docker/docker-compose.yml down",
     "env:reset": "docker compose --env-file .env -f docker/docker-compose.yml down -v && npm run env:up",
-    "env:logs": "docker compose --env-file .env -f docker/docker-compose.yml logs -f espocrm"
+    "env:logs": "docker compose --env-file .env -f docker/docker-compose.yml logs -f espocrm",
+    "test": "playwright test",
+    "report": "playwright show-report"
   },
   "repository": {
     "type": "git",
